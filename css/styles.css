@@ -1148,6 +1148,75 @@ button, input, select, textarea { font-family: inherit; }
     opacity: 0.8;
 }
 
+.audience-section {
+   width: 100%;
+   max-width: 720px;
+   margin-top: 28px;
+}
+
+.audience-title {
+   margin: 0 0 14px;
+   color: #4A3724;
+   font-size: 1rem;
+}
+
+.audience-grid {
+   display: grid;
+   grid-template-columns: 1fr;
+   gap: 12px;
+}
+
+.audience-card {
+   padding: 18px;
+   border-radius: 18px;
+   text-align: left;
+   border: 2px solid #F0E6D8;
+   background: rgba(255, 255, 255, 0.92);
+}
+
+.audience-card-parent {
+   border-color: #E5CFA3;
+}
+
+.audience-card-teacher {
+   border-color: #C8DDB3;
+}
+
+.audience-card-label {
+   display: inline-block;
+   margin-bottom: 8px;
+   padding: 5px 9px;
+   border-radius: 999px;
+   background: #FFF3D6;
+   color: #A2682D;
+   font-size: 0.72rem;
+   font-weight: 800;
+}
+
+.audience-card-teacher .audience-card-label {
+   background: #EDF5E5;
+   color: #68864F;
+}
+
+.audience-card h3 {
+   margin: 0 0 12px;
+   color: #4A3724;
+   font-size: 1.05rem;
+   line-height: 1.28;
+}
+
+.audience-card ul {
+   margin: 0;
+   padding-left: 18px;
+   color: #6F5A43;
+   font-size: 0.78rem;
+   line-height: 1.45;
+}
+
+.audience-card li + li {
+   margin-top: 5px;
+}
+
 .menu-cards {
     display: flex;
     flex-direction: column;
@@ -1488,6 +1557,10 @@ button, input, select, textarea { font-family: inherit; }
 @media (min-width: 768px) {
     body {
         padding: 20px;
+    }
+
+    .audience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .app-container {

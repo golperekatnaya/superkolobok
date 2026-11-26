@@ -41,6 +41,31 @@ const SeriesSelect = (function() {
                 '<h1 class="menu-title"><img class="menu-logo" src="media/images/logo-superkolobok-firefly.svg" alt="Суперколобок"></h1>' +
                 '<p class="menu-subtitle">Качусь и учусь</p>' +
                 '<div class="menu-cards">' + cardsHtml + '</div>' +
+                '<section class="audience-section" aria-label="Для кого проект">' +
+                    '<h2 class="audience-title">Проект для совместного развития</h2>' +
+                    '<div class="audience-grid">' +
+                        '<article class="audience-card audience-card-parent">' +
+                            '<div class="audience-card-label">Для родителей</div>' +
+                            '<h3>Больше возможностей<br>побыть рядом</h3>' +
+                            '<ul>' +
+                                '<li>Проходите интерактивные истории вместе с ребёнком</li>' +
+                                '<li>Помогайте называть эмоции и обсуждать выбор героев</li>' +
+                                '<li>Получайте готовые вопросы для спокойного разговора</li>' +
+                                '<li>Переносите полученный опыт в игры и реальные ситуации</li>' +
+                            '</ul>' +
+                        '</article>' +
+                        '<article class="audience-card audience-card-teacher">' +
+                            '<div class="audience-card-label">Для педагогов</div>' +
+                            '<h3>Готовый инструмент<br>для занятия</h3>' +
+                            '<ul>' +
+                                '<li>Используйте игровые ситуации для индивидуальной и групповой работы</li>' +
+                                '<li>Проводите обсуждения конфликтов, дружбы и помощи</li>' +
+                                '<li>Получайте методические подсказки к каждому этапу</li>' +
+                                '<li>Продолжайте тему офлайн с печатными материалами</li>' +
+                            '</ul>' +
+                        '</article>' +
+                    '</div>' +
+                '</section>' +
             '</div>';
         
         c.querySelectorAll('.series-card').forEach(function(card) {
