@@ -116,7 +116,7 @@ const PublicPages = (function() {
                             <article class="team-member"><div class="team-member-head"><span class="team-member-avatar" aria-hidden="true">И</span><h3>Арефьева Ирина Львовна</h3></div><p>Формирует методическую основу сценариев, координирует процессы и сроки, организует работу с фокус-группами.</p></article>
                             <article class="team-member"><div class="team-member-head"><img class="team-member-photo team-photo-timofey" src="media/images/team-timofey.jpg" alt="Лазарев Тимофей Васильевич, участник команды проекта"><h3>Лазарев Тимофей Васильевич</h3></div><p>Исследует рынок и потребности аудитории, анализирует особенности восприятия проекта детьми и взрослыми, участвует в разработке методической основы сценариев.</p></article>
                         </div>
-                        <div class="team-voice-section"><p class="section-kicker">АВТОРЫ ОЗВУЧКИ И ПЕРВЫЙ ТЕСТИРОВЩИК</p><div class="team-voice-members" aria-label="Авторы озвучки и тестировщик">
+                        <div class="team-voice-section"><div class="team-voice-members" aria-label="Авторы озвучки и тестировщик">
                             <article class="team-member"><div class="team-member-head"><span class="team-member-avatar" aria-hidden="true">В</span><h3>Миронов Владимир Русланович</h3></div><p>Озвучивает Дедушку и помогал организовать тестирование проекта детьми и родителями.</p></article>
                             <article class="team-member"><div class="team-member-head"><span class="team-member-avatar" aria-hidden="true">Е</span><h3>Ева</h3></div><p>Озвучивает Зайчонка и стала первым маленьким тестировщиком игрового пространства.</p></article>
                         </div></div>

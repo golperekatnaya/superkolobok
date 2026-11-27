@@ -140,7 +140,7 @@ const Universe = (function() {
         var total = storyLocations.length;
         root.innerHTML = '<div class="universe-shell">' + profileHeader() +
             '<main class="universe-main"><div class="universe-map-heading"><div><p class="universe-eyebrow">ТВОЁ СКАЗОЧНОЕ ПУТЕШЕСТВИЕ</p><h1>' + (activeChild.name ? escapeHtml(activeChild.name) + ', куда отправимся сегодня?' : 'Куда отправимся сегодня?') + '</h1><p>Выбирай открытую локацию и исследуй истории вместе с друзьями.</p></div><div class="universe-progress" data-tutorial="progress"><span class="universe-progress-mark">✦</span><span><b>' + doneCount + ' из ' + total + '</b><small>историй пройдено</small></span><div class="universe-progress-track"><i style="width:' + Math.round(doneCount / total * 100) + '%"></i></div></div></div>' +
-            '<div class="universe-map-scroll" data-tutorial="map"><section class="universe-map-art" aria-label="Карта игрового мира Суперколобка">' +
+            '<div class="universe-map-scroll" data-tutorial="map" role="region" aria-label="Прокручиваемая карта: используйте свайп или стрелки, чтобы увидеть все локации" tabindex="0"><section class="universe-map-art" aria-label="Карта игрового мира Суперколобка">' +
             '<div class="world-sky" aria-hidden="true"><span class="world-sun"></span><span class="world-cloud world-cloud-a"></span><span class="world-cloud world-cloud-b"></span><span class="world-cloud world-cloud-c"></span></div>' +
             '<div class="world-distant-hills" aria-hidden="true"><i></i><i></i><i></i></div>' +
             '<div class="world-meadow" aria-hidden="true"><span class="world-flower flower-a">✿</span><span class="world-flower flower-b">✿</span><span class="world-flower flower-c">✿</span><span class="world-flower flower-d">✿</span></div>' +
@@ -159,7 +159,7 @@ const Universe = (function() {
             '<div class="world-character world-character-sonya" aria-hidden="true"><img src="media/images/sonya.svg" alt=""></div>' +
             '<div class="universe-locations" data-tutorial="locations">' + data + '</div>' +
             '<div class="universe-firefly-on-map" aria-hidden="true"><img src="media/images/firefly.png" alt=""></div><div class="universe-map-note">Светлячок ждёт у входа в лес. Начни с калитки!</div></section></div>' +
-            '<div class="universe-map-foot"><span>Путь открывается шаг за шагом</span><button class="universe-small-link" type="button" id="replayTour">Пройти знакомство с картой ещё раз</button></div></main></div>';
+            '<div class="universe-map-foot"><span>Путь открывается шаг за шагом</span><span class="universe-map-swipe-hint">Проведи по карте влево, чтобы увидеть продолжение →</span><button class="universe-small-link" type="button" id="replayTour">Пройти знакомство с картой ещё раз</button></div></main></div>';
         root.querySelectorAll('[data-map-home]').forEach(function(button) { button.addEventListener('click', function(event) { event.preventDefault(); renderMap(); }); });
         root.querySelectorAll('[data-location]').forEach(function(button) { button.addEventListener('click', function() { openLocation(button.dataset.location); }); });
         root.querySelector('#adultProfileButton').addEventListener('click', openAdultPanel);
@@ -231,14 +231,20 @@ const Universe = (function() {
         function paint() {
             var oldCard = document.querySelector('.universe-tour-card');
             if (oldCard) oldCard.remove();
+            var oldBackdrop = document.querySelector('.universe-tour-backdrop');
+            if (oldBackdrop) oldBackdrop.remove();
             renderMap();
             var step = tutorialSteps[stepIndex];
             var root = document.getElementById('sceneContent');
             var anchor = step.target ? root.querySelector('[data-tutorial="' + step.target + '"]') : null;
-            if (anchor && step.target) anchor.classList.add('universe-tutorial-highlight');
+            if (anchor && step.target) {
+                anchor.classList.add('universe-tutorial-highlight');
+                var layer = anchor.closest('.universe-topbar, .universe-map-art');
+                if (layer) layer.classList.add('universe-tutorial-layer');
+            }
             var tutorial = document.createElement('div');
             tutorial.className = 'universe-tour-backdrop';
-            root.appendChild(tutorial);
+            document.body.appendChild(tutorial);
             var tourCard = document.createElement('section');
             tourCard.className = 'universe-tour-card';
             tourCard.setAttribute('role', 'dialog');
@@ -255,6 +261,8 @@ const Universe = (function() {
         function finishTutorial() {
             var tourCard = document.querySelector('.universe-tour-card');
             if (tourCard) tourCard.remove();
+            var tutorialBackdrop = document.querySelector('.universe-tour-backdrop');
+            if (tutorialBackdrop) tutorialBackdrop.remove();
             activeChild.tutorialStatus = 'complete';
             activeChild.tutorialCompletedAt = Date.now();
             saveChild();
