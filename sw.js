@@ -1,7 +1,7 @@
 // ========== Service Worker "Суперколобок" ==========
 
-const CACHE_NAME = 'superkolobok-v20261127-6';
-const DYNAMIC_CACHE = 'superkolobok-dynamic-v20261127-6';
+const CACHE_NAME = 'superkolobok-v20261127-7';
+const DYNAMIC_CACHE = 'superkolobok-dynamic-v20261127-7';
 
 // Пути ОТНОСИТЕЛЬНЫЕ — работают в подпапке /superkolobok/ на GitHub Pages
 const STATIC_ASSETS = [
